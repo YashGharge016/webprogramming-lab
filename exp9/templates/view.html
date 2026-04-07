@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>All Profiles</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        body { background: linear-gradient(to right, #4facfe, #00f2fe); }
+
+        h1 { text-align:center; color:white; }
+
+        .top-bar {
+            text-align:center;
+            margin: 20px;
+        }
+
+        .cards-container {
+            display:flex;
+            flex-wrap:wrap;
+            justify-content:center;
+            gap:20px;
+        }
+
+        .card {
+            background:white;
+            padding:20px;
+            width:260px;
+            border-radius:12px;
+            text-align:center;
+            box-shadow:0 4px 12px rgba(0,0,0,0.3);
+            transition:0.3s;
+        }
+
+        .card:hover {
+            transform:scale(1.05);
+        }
+
+        .avatar {
+            background:#2563eb;
+            color:white;
+            width:60px;
+            height:60px;
+            border-radius:50%;
+            line-height:60px;
+            margin:auto;
+        }
+
+        .btn {
+            display:inline-block;
+            margin:5px;
+            padding:5px 10px;
+            background:#2563eb;
+            color:white;
+            text-decoration:none;
+            border-radius:5px;
+        }
+
+        .delete { background:red; }
+    </style>
+</head>
+<body>
+
+<h1>All Profiles 🌟</h1>
+
+<div class="top-bar">
+    <h3>Total Profiles: {{ count }}</h3>
+
+    <form method="GET" action="/view">
+        <input type="text" name="search" placeholder="Search by name">
+        <button type="submit">Search</button>
+    </form>
+</div>
+
+<div class="cards-container">
+{% for row in data %}
+<div class="card">
+
+    <div class="avatar">{{ row[1][0] }}</div>
+
+    <h2>{{ row[1] }}</h2>
+
+    <p>{{ row[2] }}</p>
+    <p>{{ row[3] }}</p>
+    <p>{{ row[4] }}</p>
+
+    <a href="/edit/{{ row[0] }}" class="btn">Edit</a>
+    <a href="/delete/{{ row[0] }}" class="btn delete">Delete</a>
+
+</div>
+{% endfor %}
+</div>
+
+<br>
+<center><a href="/">⬅ Back</a></center>
+
+</body>
+</html>

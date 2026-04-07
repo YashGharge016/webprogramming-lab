@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Profile</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        .profile-card {
+            width: 350px;
+            margin: 60px auto;
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+            transition: transform 0.3s;
+        }
+
+        .profile-card:hover {
+            transform: scale(1.05);
+        }
+
+        .avatar {
+            background: #2563eb;
+            color: white;
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            line-height: 70px;
+            margin: 10px auto;
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .profile-card h2 {
+            margin: 10px 0;
+            color: #2563eb;
+        }
+
+        .profile-card p {
+            text-align: left;
+            margin: 10px 0;
+            font-size: 15px;
+        }
+
+        .btn {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 10px 20px;
+            background: #2563eb;
+            color: white;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+
+        .btn:hover {
+            background: #1e40af;
+        }
+    </style>
+</head>
+<body>
+
+<div class="profile-card">
+
+    <!-- Avatar with first letter -->
+    <div class="avatar">
+        {{ name[0] | upper }}
+    </div>
+
+    <h2>{{ name }}</h2>
+
+    <p><b>💡 Skill:</b> {{ skill }}</p>
+    <p><b>🎯 Hobby:</b> {{ hobby }}</p>
+    <p><b>🚀 Goal:</b> {{ goal }}</p>
+    <p><b>💻 Language:</b> {{ language }}</p>
+    <p><b>💪 Strength:</b> {{ strength }}</p>
+    <p><b>📈 Experience:</b> {{ experience }}</p>
+
+    <a href="/" class="btn">⬅ Create Another</a>
+
+</div>
+
+</body>
+</html>
